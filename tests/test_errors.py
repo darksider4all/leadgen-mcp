@@ -14,7 +14,7 @@ from leadgen_mcp import api
 from leadgen_mcp.api import Config, _reset_note
 
 pytestmark = pytest.mark.anyio
-GET_A_KEY = "https://leadgen.adrianhomelab.com/start"
+GET_A_KEY = "https://leadgenro.ro/start"
 
 
 def refusal(error, message, **extra):
@@ -54,7 +54,7 @@ def test_config_from_env():
     assert config.api_key == "" and "X-API-Key" not in config.headers()
     assert config.api_url == "http://localhost:9" and config.source == "cursor"
     defaults = Config.from_env({})
-    assert defaults.api_url == "https://leadgen.adrianhomelab.com" and defaults.source == "glama"
+    assert defaults.api_url == "https://leadgenro.ro" and defaults.source == "glama"
     assert Config.from_env({"LEADGEN_SOURCE": ""}).source == ""
     assert Config.from_env({"LEADGEN_TIMEOUT": "abc"}).timeout == 60.0
 

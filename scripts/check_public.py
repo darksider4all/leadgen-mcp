@@ -31,7 +31,8 @@ PATTERNS = [
     (r"onrc-api\.adrianhomelab", "retired hostname"),
 ]
 # The public hosts may appear anywhere; they are removed before matching.
-ALLOWED = ["leadgen.adrianhomelab.com", "leadgen-mcp.adrianhomelab.com"]
+ALLOWED = ["leadgenro.ro", "mcp.leadgenro.ro", "api.leadgenro.ro", "checkout.leadgenro.ro",
+           "leadgen.adrianhomelab.com", "leadgen-mcp.adrianhomelab.com"]
 
 COMBINED = re.compile("|".join(f"(?:{p})" for p, _ in PATTERNS))
 

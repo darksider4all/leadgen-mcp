@@ -18,7 +18,7 @@ from leadgen_mcp import __version__
 from leadgen_mcp.api import Config, LeadgenAPI, ToolError
 from leadgen_mcp.handlers import HANDLERS
 
-WEBSITE = "https://leadgen.adrianhomelab.com/"
+WEBSITE = "https://leadgenro.ro/"
 
 
 @lru_cache(maxsize=1)

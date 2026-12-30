@@ -40,8 +40,8 @@ test = ["pytest>=8", "respx>=0.22"]
 leadgen-mcp = "leadgen_mcp.server:main"
 
 [project.urls]
-Homepage = "https://leadgen.adrianhomelab.com/?src=leadgen-mcp"
-Documentation = "https://leadgen.adrianhomelab.com/docs"
+Homepage = "https://leadgenro.ro/?src=leadgen-mcp"
+Documentation = "https://leadgenro.ro/docs"
 Repository = "https://github.com/darksider4all/leadgen-mcp"
 Issues = "https://github.com/darksider4all/leadgen-mcp/issues"
 

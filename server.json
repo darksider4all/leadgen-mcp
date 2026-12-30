@@ -3,28 +3,30 @@
   "name": "com.adrianhomelab/leadgen-onrc",
   "description": "Romanian company data for agents: 4.2M ONRC firms, ANAF status, financials 2008–2025. Free key.",
   "title": "Leadgen ONRC Romania",
-  "websiteUrl": "https://leadgen.adrianhomelab.com",
+  "websiteUrl": "https://leadgenro.ro",
   "repository": {
     "url": "https://github.com/darksider4all/leadgen-mcp",
     "source": "github"
   },
-  "version": "1.0.4",
+  "version": "1.0.5",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://leadgen-mcp.adrianhomelab.com/mcp?src=mcp-registry",
+      "url": "https://mcp.leadgenro.ro/mcp?src=mcp-registry",
       "headers": [
         {
+          "name": "Authorization",
           "description": "API key, optional — works without a key on a small daily allowance; a free key gives 50 lookups a day",
-          "value": "Bearer {api_key}",
+          "isRequired": false,
           "isSecret": true,
+          "value": "Bearer {api_key}",
           "variables": {
             "api_key": {
-              "description": "Your Leadgen API key: free, no card, at https://leadgen.adrianhomelab.com/start?src=mcp-registry (X-API-Key: <key> is accepted too)",
+              "description": "Your Leadgen API key: free, no card, at https://leadgenro.ro/start?src=mcp-registry (X-API-Key: <key> is accepted too)",
+              "isRequired": false,
               "isSecret": true
             }
-          },
-          "name": "Authorization"
+          }
         }
       ]
     }
