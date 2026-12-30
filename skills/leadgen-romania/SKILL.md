@@ -15,11 +15,11 @@ and how to present what comes back.
 The tools come from a remote MCP server. If no `lookup_business` tool is available, help the
 user add it:
 
-- Endpoint (Streamable HTTP, no OAuth): `https://leadgen-mcp.adrianhomelab.com/mcp`
-- Claude Code: `claude mcp add --transport http leadgen https://leadgen-mcp.adrianhomelab.com/mcp --header "Authorization: Bearer <key>"`
+- Endpoint (Streamable HTTP, no OAuth): `https://mcp.leadgenro.ro/mcp`
+- Claude Code: `claude mcp add --transport http leadgen https://mcp.leadgenro.ro/mcp --header "Authorization: Bearer <key>"`
 - claude.ai / Claude Desktop: Settings → Connectors → Add custom connector → the URL above.
 - Without a key: 30 lookups a day on this MCP endpoint (5 on the REST API). With a free key
-  (email only, no card) from https://leadgen.adrianhomelab.com/start: 50 a day. Paid plans: Pro €9/month (500/day),
+  (email only, no card) from https://leadgenro.ro/start: 50 a day. Paid plans: Pro €9/month (500/day),
   Business €29/month (5,000/day). Send the key as `Authorization: Bearer <key>` or `X-API-Key`.
 
 Never ask the user to paste their key into the chat. It belongs in the connector configuration.
@@ -102,7 +102,7 @@ watches you set for a one-off check. Watches need a key.
   user's task needs them, and never build profiles of private individuals.
 - **Credit the data** when the user publishes or ships results:
   "Source: ONRC and Ministry of Finance (data.gov.ro, CC BY 4.0; financial statements 2008–2010
-  under OGL-ROU-1.0) and ANAF, via Leadgen (leadgen.adrianhomelab.com)". The answers carry it as
+  under OGL-ROU-1.0) and ANAF, via Leadgen (leadgenro.ro)". The answers carry it as
   `attribution`.
 - **Links to share.** A company result's `url` is its public record page: give it to the user when
   they want to see or keep the record (it is null for sole traders and other natural persons). A

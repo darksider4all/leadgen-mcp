@@ -21,7 +21,7 @@ from pathlib import Path
 
 import httpx
 
-DEFAULT_ENDPOINT = "https://leadgen-mcp.adrianhomelab.com/mcp"
+DEFAULT_ENDPOINT = "https://mcp.leadgenro.ro/mcp"
 TOOLS_JSON = Path(__file__).resolve().parent.parent / "leadgen_mcp" / "tools.json"
 PROTOCOL_VERSION = "2025-06-18"
 

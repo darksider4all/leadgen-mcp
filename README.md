@@ -8,11 +8,11 @@ A remote [Model Context Protocol](https://modelcontextprotocol.io) server for Ro
 registry: **4.2M firms** from ONRC, the ANAF fiscal layer (VAT, e-Factura, fiscal inactivity, phone)
 and **18 years of financial statements** (Ministry of Finance, 2008–2025) with ratios and peer benchmarks.
 
-- **Endpoint:** `https://leadgen-mcp.adrianhomelab.com/mcp` (Streamable HTTP)
+- **Endpoint:** `https://mcp.leadgenro.ro/mcp` (Streamable HTTP)
 - **Free:** 30 lookups a day without a key, **50 a day with a free key** from
-  <https://leadgen-api.adrianhomelab.com/en/start> — send it as `Authorization: Bearer <key>` (or `X-API-Key`).
-- **REST API and docs:** <https://leadgen-api.adrianhomelab.com/en/docs> · **for LLMs:** <https://leadgen.adrianhomelab.com/llms.txt>
-- **Server card:** <https://leadgen-mcp.adrianhomelab.com/.well-known/mcp/server-card.json> ·
+  <https://api.leadgenro.ro/en/start> — send it as `Authorization: Bearer <key>` (or `X-API-Key`).
+- **REST API and docs:** <https://api.leadgenro.ro/en/docs> · **for LLMs:** <https://leadgenro.ro/llms.txt>
+- **Server card:** <https://mcp.leadgenro.ro/.well-known/mcp/server-card.json> ·
   official MCP registry: `com.adrianhomelab/leadgen-onrc`
 
 This repository holds the public description of the server and an open-source local MCP client
@@ -23,7 +23,7 @@ This repository holds the public description of the server and an open-source lo
 **Claude Code**
 
 ```sh
-claude mcp add --transport http leadgen https://leadgen-mcp.adrianhomelab.com/mcp --header "Authorization: Bearer <your key>"
+claude mcp add --transport http leadgen https://mcp.leadgenro.ro/mcp --header "Authorization: Bearer <your key>"
 ```
 
 or in `.mcp.json`:
@@ -33,7 +33,7 @@ or in `.mcp.json`:
   "mcpServers": {
     "leadgen": {
       "type": "http",
-      "url": "https://leadgen-mcp.adrianhomelab.com/mcp",
+      "url": "https://mcp.leadgenro.ro/mcp",
       "headers": { "Authorization": "Bearer <your key>" }
     }
   }
@@ -41,29 +41,29 @@ or in `.mcp.json`:
 ```
 
 **Claude (claude.ai and Claude Desktop):** Customize → Connectors → Add custom connector →
-URL `https://leadgen-mcp.adrianhomelab.com/mcp`, no sign-in; add the `Authorization` header with your key if your plan allows custom headers.
+URL `https://mcp.leadgenro.ro/mcp`, no sign-in; add the `Authorization` header with your key if your plan allows custom headers.
 
 **Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "leadgen": { "url": "https://leadgen-mcp.adrianhomelab.com/mcp", "headers": { "Authorization": "Bearer <your key>" } } } }
+{ "mcpServers": { "leadgen": { "url": "https://mcp.leadgenro.ro/mcp", "headers": { "Authorization": "Bearer <your key>" } } } }
 ```
 
 **VS Code** (`.vscode/mcp.json`):
 
 ```json
-{ "servers": { "leadgen": { "type": "http", "url": "https://leadgen-mcp.adrianhomelab.com/mcp", "headers": { "Authorization": "Bearer <your key>" } } } }
+{ "servers": { "leadgen": { "type": "http", "url": "https://mcp.leadgenro.ro/mcp", "headers": { "Authorization": "Bearer <your key>" } } } }
 ```
 
 Without a key every client works for 30 calls a day; `get_usage` tells you what is left. Current limits:
-<https://leadgen.adrianhomelab.com/en/docs>.
+<https://leadgenro.ro/en/docs>.
 
 ## Run locally (open client)
 
 The hosted endpoint above is the main product and the simplest way in. If your client only speaks
 stdio, or you want to run the MCP server yourself, this repository also ships `leadgen-mcp`: a small
 open-source (MIT) local MCP server with the same 21 tools. It holds no data: every tool calls Leadgen's
-public REST API (<https://leadgen-api.adrianhomelab.com/en/docs>), so answers, limits and keys are the same as
+public REST API (<https://api.leadgenro.ro/en/docs>), so answers, limits and keys are the same as
 on the hosted server. Tool names, descriptions and schemas are a snapshot of the hosted server's
 `tools/list` (`leadgen_mcp/tools.json`, refreshed with `scripts/sync_tools.py`).
 
@@ -87,9 +87,9 @@ or run it in Docker: `docker build -t leadgen-mcp .` then `docker run -i --rm -e
 
 | Variable | Default | What it does |
 |---|---|---|
-| `LEADGEN_API_KEY` | none | Your free key from <https://leadgen.adrianhomelab.com/start> (50 lookups a day instead of the REST API's 5). Optional; sent only when set. |
+| `LEADGEN_API_KEY` | none | Your free key from <https://leadgenro.ro/start> (50 lookups a day instead of the REST API's 5). Optional; sent only when set. |
 | `LEADGEN_SOURCE` | `glama` | A channel tag sent with each request (`X-Leadgen-Source` header and `src` parameter), so Leadgen knows where its users come from. |
-| `LEADGEN_API_URL` | `https://leadgen.adrianhomelab.com` | REST API base URL. |
+| `LEADGEN_API_URL` | `https://leadgenro.ro` | REST API base URL. |
 | `LEADGEN_TIMEOUT` | `60` | Seconds to wait for an answer (website crawls can take a while). |
 
 **Claude Desktop** (`claude_desktop_config.json`):
@@ -171,8 +171,8 @@ fiscal data: ANAF. When you publish data obtained through Leadgen, credit it as:
 
 Server MCP pentru registrul oficial al firmelor din România (ONRC, ANAF, bilanțuri 2008–2025).
 Gratuit: 30 de interogări pe zi fără cheie (5 prin API-ul REST), 50 pe zi cu o cheie gratuită de la
-<https://leadgen-api.adrianhomelab.com/start>. Documentație: <https://leadgen-api.adrianhomelab.com/docs>.
+<https://api.leadgenro.ro/start>. Documentație: <https://api.leadgenro.ro/docs>.
 
 ## Contact
 
-Prices: <https://leadgen-checkout.adrianhomelab.com/> · questions: through the website's contact link.
+Prices: <https://checkout.leadgenro.ro/> · questions: through the website's contact link.

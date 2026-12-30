@@ -12,4 +12,4 @@ The hosted Leadgen server's source code is not part of this repository and is
 not licensed here. The client holds no data: it calls Leadgen's public REST API.
 The data the server and the API return comes from ONRC, the Ministry of Finance
 and ANAF under their own terms (see the README and
-https://leadgen.adrianhomelab.com/docs).
+https://leadgenro.ro/docs).

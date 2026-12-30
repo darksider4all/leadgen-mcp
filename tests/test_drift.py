@@ -11,7 +11,7 @@ import httpx
 import pytest
 
 CARD = os.environ.get("LEADGEN_SERVER_CARD",
-                      "https://leadgen-mcp.adrianhomelab.com/.well-known/mcp/server-card.json")
+                      "https://mcp.leadgenro.ro/.well-known/mcp/server-card.json")
 TOOLS_JSON = Path(__file__).resolve().parent.parent / "leadgen_mcp" / "tools.json"
 
 pytestmark = pytest.mark.skipif(os.environ.get("LEADGEN_DRIFT") != "1",

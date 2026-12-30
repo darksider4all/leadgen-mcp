@@ -75,14 +75,14 @@ async def test_watch_caen_nationwide_sends_no_county():
 
 async def test_watch_without_a_key_is_a_clear_error():
     body = {"error": "api_key_required", "message": "A watchlist belongs to an API key: send it as X-API-Key.",
-            "get_a_key": "https://leadgen.adrianhomelab.com/start",
+            "get_a_key": "https://leadgenro.ro/start",
             "detail": {"error": "api_key_required", "message": "...", "get_a_key": "..."}}
     with respx.mock(base_url=API) as router:
         router.post("/watches").mock(return_value=httpx.Response(401, json=body))
         result = await call_tool("watch_company", {"cui": "2816464"})
     assert result.isError
     text = result.content[0].text
-    assert "api_key_required" in text and "https://leadgen.adrianhomelab.com/start" in text
+    assert "api_key_required" in text and "https://leadgenro.ro/start" in text
     assert '"detail"' not in text
 
 
@@ -105,7 +105,7 @@ async def test_poll_is_one_drain_call_without_ok_and_cleared():
 
 async def test_poll_without_a_key_is_a_clear_error():
     body = {"error": "api_key_required", "message": "A watchlist belongs to an API key: send it as X-API-Key.",
-            "get_a_key": "https://leadgen.adrianhomelab.com/start"}
+            "get_a_key": "https://leadgenro.ro/start"}
     with respx.mock(base_url=API) as router:
         router.post("/watches/seen").mock(return_value=httpx.Response(401, json=body))
         result = await call_tool("poll_watchlist", {})

@@ -13,10 +13,10 @@ import httpx
 
 from leadgen_mcp import __version__
 
-DEFAULT_API_URL = "https://leadgen.adrianhomelab.com"
+DEFAULT_API_URL = "https://leadgenro.ro"
 DEFAULT_SOURCE = "glama"
 DEFAULT_TIMEOUT = 60.0
-GET_A_KEY = "https://leadgen.adrianhomelab.com/start"
+GET_A_KEY = "https://leadgenro.ro/start"
 
 # HTTP statuses whose body is a refusal (no data): they become tool errors.
 REFUSALS = {401, 402, 403, 429}
